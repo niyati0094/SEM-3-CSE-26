@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">✦ TaskFlow</div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a class="active" href="#dashboard">▦ Dashboard</a>
+            <a href="#tasks">✓ My Tasks</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Personal Workspace</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header>
+            <div>
+                <p class="welcome">WELCOME BACK 👋</p>
+                <h1>My Dashboard</h1>
+                <p class="subtitle">Manage your studies and stay productive.</p>
+            </div>
+            <div class="date" id="todayDate"></div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <h2 id="totalTasks">0</h2>
+                <p>All your tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending Tasks</span>
+                <h2 id="pendingTasks">0</h2>
+                <p>Tasks to complete</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedTasks">0</h2>
+                <p>Successfully finished</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Progress</span>
+                <h2 id="progress">0%</h2>
+                <p>Overall completion</p>
+            </div>
+
+        </section>
+
+        <section class="task-section" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Organize your daily activities</p>
+                </div>
+            </div>
+
+            <div class="add-task">
+                <input type="text" id="taskInput"
+                    placeholder="What do you need to do?">
+
+                <select id="priority">
+                    <option value="Medium">Medium Priority</option>
+                    <option value="High">High Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" id="dueDate">
+
+                <button id="addButton" onclick="addTask()">+ Add Task</button>
+            </div>
+
+            <div class="filters">
+
+                <input type="text" id="searchInput"
+                    placeholder="Search tasks..." oninput="renderTasks()">
+
+                <select id="filter" onchange="renderTasks()">
+                    <option value="All">All Tasks</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <select id="sort" onchange="renderTasks()">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="priority">High Priority First</option>
+                </select>
+
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+
+            <div class="footer">
+                Made with ♥ for productive students
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
